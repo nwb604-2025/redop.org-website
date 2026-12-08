@@ -1,0 +1,20 @@
+---
+import GalleryPage from "../../components/gallery/GalleryPage";
+import { gallery } from "../../data/gallery";
+import Layout from "../../layouts/Layout.astro";
+import { getGalleryImages } from "../../lib/gallery-images";
+
+export function getStaticPaths() {
+	return gallery.map((item) => ({
+		params: { slug: item.id },
+	}));
+}
+
+const images = await getGalleryImages();
+---
+<Layout
+	title="Galería — REDOPS"
+	description="Fotografías reales de instalaciones de videovigilancia, redes y obra civil de REDOPS."
+>
+	<GalleryPage images={images} client:load />
+</Layout>
