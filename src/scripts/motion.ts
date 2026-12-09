@@ -119,7 +119,11 @@ function initAnchors() {
 		// which are already set to 100px in global.css. Pass a numeric target
 		// so the header offset is applied exactly once.
 		scrollToTop(targetTop(target), true);
-		window.history.pushState(null, "", url.hash);
+		window.history.pushState(
+			null,
+			"",
+			url.search ? `${url.search}${url.hash}` : url.hash,
+		);
 	});
 }
 
@@ -127,20 +131,12 @@ function initDialogs() {
 	let locked = false;
 
 	const sync = () => {
-		const open = document.querySelector<HTMLDialogElement>("dialog[open]");
-		const isOpen = Boolean(open);
+		const isOpen = Boolean(document.querySelector("dialog[open]"));
 		if (isOpen === locked) return;
 		locked = isOpen;
 
 		if (isOpen) {
 			lockScroll();
-			if (open?.id === "contact-dialog") {
-				gsap.fromTo(
-					open,
-					{ opacity: 0, y: 18, scale: 0.98 },
-					{ opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "power3.out" },
-				);
-			}
 		} else {
 			unlockScroll();
 		}

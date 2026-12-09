@@ -4,7 +4,7 @@ import expertImage from "../assets/images/experto-proyectos-tecnologicos.png";
 import BrandNetwork from "../components/BrandNetwork.astro";
 import Button from "../components/Button.astro";
 import CameraService from "../components/CameraService.astro";
-import Dialogs from "../components/Dialogs.astro";
+import ContactSection from "../components/ContactSection.astro";
 import Footer from "../components/Footer.astro";
 import Gallery from "../components/Gallery.astro";
 import Header from "../components/Header.astro";
@@ -13,6 +13,7 @@ import SalesAssistant from "../components/SalesAssistant.astro";
 import SectionLabel from "../components/SectionLabel.astro";
 import ServiceGraphic from "../components/ServiceGraphic.astro";
 import SplitText from "../components/SplitText.astro";
+import { contactHref } from "../data/contact";
 import Layout from "../layouts/Layout.astro";
 
 const areas = [
@@ -66,11 +67,11 @@ const services = [
 	},
 	{
 		text: "Seguridad de redes y revisión ética de cuentas.",
-		href: "#contacto",
+		href: contactHref("redes"),
 	},
 	{
 		text: "Obra civil, cableado oculto y pintura de acabados.",
-		href: "#contacto",
+		href: contactHref("instalaciones"),
 	},
 	{
 		text: "Asistentes de ventas con IA para tu web.",
@@ -389,48 +390,9 @@ const services = [
 
     <Gallery />
 
-    <section
-      class="contact-glow site-container relative isolate mb-8.75 overflow-hidden rounded-[22px] border px-6 pt-6.75 pb-5 md:mb-15 md:rounded-[30px] md:px-11 md:pt-8.5 md:pb-5.5"
-      id="contacto"
-      aria-labelledby="contact-title"
-    >
-      <div class="flex items-start justify-between text-accent-red">
-        <SectionLabel class="text-[10px] md:text-[11px]">
-          Cuéntanos qué necesitas proteger
-        </SectionLabel>
-        <Icon name="globe" size={31} />
-      </div>
-      <div
-        class="grid grid-cols-1 items-center gap-6 pt-3 pb-7.5 md:grid-cols-[1.2fr_1fr] md:gap-8.75 md:pt-3.75 md:pb-9.25 lg:gap-16.25"
-      >
-        <SplitText
-          as="h2"
-          id="contact-title"
-          class="text-[35px] tracking-[-1.5px] md:text-[clamp(34px,4vw,50px)] md:tracking-[-2px]"
-          lines={["Tu próximo proyecto.", "Más seguro desde el inicio."]}
-        />
-        <div data-reveal>
-          <p
-            class="mb-5.75 max-w-none text-[13px] leading-[1.9] md:max-w-87.5"
-          >
-            ¿Necesitas cámaras, mejorar la seguridad de tu red o una instalación
-            completa? Cuéntanos tu idea y conversemos sobre la solución.
-          </p>
-          <Button id="contact-open">
-            Solicitar información <Icon name="arrow" size={19} />
-          </Button>
-        </div>
-      </div>
-      <div
-        class="flex items-center justify-between gap-3.75 border-t border-outline pt-4.75 text-[9px] text-muted md:gap-0 md:text-[10px]"
-      >
-        <span>Videovigilancia. Redes. Instalaciones. IA.</span>
-        <span>redop.org</span>
-      </div>
-    </section>
+    <ContactSection />
   </main>
 
   <Footer />
-  <Dialogs />
   <script src="../scripts/interactions.ts"></script>
 </Layout>

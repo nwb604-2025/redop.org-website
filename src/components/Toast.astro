@@ -1,0 +1,12 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<div id="toast-status" class="sr-only" role="status" aria-atomic="true"></div>
+<div id="toast" aria-hidden="true" class="pointer-events-none invisible fixed inset-x-4 bottom-4 z-100 flex translate-y-2 items-start gap-3 rounded-xl border border-outline bg-surface p-4 text-content opacity-0 shadow-lg motion-safe:transition-[visibility,opacity,translate] motion-safe:duration-180 motion-safe:ease-in data-visible:visible data-visible:translate-y-0 data-visible:opacity-100 motion-safe:data-visible:duration-240 motion-safe:data-visible:ease-out motion-reduce:translate-y-0 sm:right-6 sm:bottom-6 sm:left-auto sm:w-88">
+  <span class="grid size-9 shrink-0 place-items-center rounded-full bg-accent-green/10 text-accent-green"><Icon name="check" size={20} /></span>
+  <div>
+    <p class="text-sm font-bold text-content">Solicitud enviada</p>
+    <p class="mt-1 text-sm" data-toast-message></p>
+  </div>
+</div>

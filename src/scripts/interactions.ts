@@ -61,22 +61,38 @@ document.addEventListener("keydown", (event) => {
 	if (event.key === "Escape" && menuOpen) setMenu(false);
 });
 
-const contact = document.querySelector<HTMLDialogElement>("#contact-dialog");
-document
-	.querySelector("#contact-open")
-	?.addEventListener("click", () => contact?.showModal());
-contact?.querySelectorAll("[data-close]").forEach((button) => {
-	button.addEventListener("click", () => contact?.close());
-});
-contact?.addEventListener("click", (event) => {
-	if (event.target === contact) {
-		const box = contact.getBoundingClientRect();
+const serviceSelect =
+	document.querySelector<HTMLSelectElement>("#contact-service");
+if (serviceSelect) {
+	const selectService = (url: URL) => {
+		if (url.origin !== location.origin || url.pathname !== location.pathname)
+			return;
+		if (url.hash !== "#contacto") return;
+		const service = url.searchParams.get("servicio");
 		if (
-			event.clientX < box.left ||
-			event.clientX > box.right ||
-			event.clientY < box.top ||
-			event.clientY > box.bottom
+			service &&
+			Array.from(serviceSelect.options).some(({ value }) => value === service)
+		) {
+			serviceSelect.value = service;
+		}
+	};
+
+	selectService(new URL(location.href));
+	window.addEventListener("popstate", () =>
+		selectService(new URL(location.href)),
+	);
+	document.addEventListener("click", (event) => {
+		if (
+			event.button !== 0 ||
+			event.metaKey ||
+			event.ctrlKey ||
+			event.shiftKey ||
+			event.altKey
 		)
-			contact.close();
-	}
-});
+			return;
+		const link = (event.target as Element | null)?.closest<HTMLAnchorElement>(
+			"a[href]",
+		);
+		if (link) selectService(new URL(link.href));
+	});
+}
